@@ -20,7 +20,7 @@ uses the same one-project rule as other Bosun commands.
 
 ## Version 1 contract
 
-The [JSON Schema](https://github.com/Clinimatix/Caravel/blob/fdf4c4b069054fdd60eaf475aa18757cbae20ad9/docs/agent-manifest.schema.json) defines the output. `schemaVersion: 1` and
+The [JSON Schema](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/docs/agent-manifest.schema.json) defines the output. `schemaVersion: 1` and
 `kind: "caravel.project-capabilities"` identify this contract independently of the package
 release. Breaking field/type/meaning changes require a new schema version. Consumers
 should reject unsupported versions and tolerate additional fields in a supported version.

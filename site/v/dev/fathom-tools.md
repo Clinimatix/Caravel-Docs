@@ -89,7 +89,7 @@ errors without any external service. No network MCP endpoint, protocol compatibi
 provider adapter or model workflow is supplied by this registry. The required first-stable
 foundation and later qualification remain in the [release plan](/v/dev/next-release).
 
-For tenant and resource authorization, use the compiled [project-tool example](https://github.com/Clinimatix/Caravel/blob/fdf4c4b069054fdd60eaf475aa18757cbae20ad9/samples/FathomPolicy/README.md).
+For tenant and resource authorization, use the compiled [project-tool example](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/samples/FathomPolicy/README.md).
 It binds a trusted application's principal once per scope, rejects forged binding fields,
 checks current per-resource read/write grants and formats safe application errors. Its
 source and package-consumer tests cover revocation between calls and overlapping scopes.

@@ -1,6 +1,6 @@
 ---
 title: "Versions and releases"
-statusCorrection: 2e2a10e57afa6df1edecf56584496cfe2fb88e47
+statusCorrection: 9ae596d6ab6e45e0b5d2771853af4341ea7a5564
 sourcePath: docs/RELEASE-POLICY.md
 ---
 
@@ -50,7 +50,7 @@ Every release requires a fresh, passing CI run on its exact commit.
 
 The published RC3 version is **`26.1.3-rc3`**. The RC2 maintenance release is available as **`26.1.3-rc2`**. The earlier **`26.1.0-rc2`** and **`26.1.1-rc2`** releases remain available and immutable. [GitHub releases](https://github.com/Clinimatix/Caravel/releases) and [nuget.org](https://www.nuget.org/profiles/Clinimatix) are the canonical distribution locations. Use a configured feed containing the exact version you select. RC1's immutable packages omit the RC2 Identity starter and Azure adapter.
 
-With a configured feed containing RC2, install libraries into an existing project or install Bosun to create an application:
+With a configured feed containing RC3, install libraries into an existing project or install Bosun to create an application:
 
 ```powershell
 dotnet add package Clinimatix.Caravel.AspNetCore --version 26.1.3-rc3
