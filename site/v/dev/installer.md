@@ -10,7 +10,7 @@ The standalone PowerShell 7 installer for Bosun is available at
 embedded catalog of immutable release ZIP checksums and source commits. It does not install
 application libraries, provision a runtime, create a database or install frontend tools.
 
-Inspect the [installer source](https://github.com/Clinimatix/Caravel/blob/fdf4c4b069054fdd60eaf475aa18757cbae20ad9/scripts/install.ps1) and verify the digest below before
+Inspect the [installer source](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/scripts/install.ps1) and verify the digest below before
 executing it. Existing applications need their own dependency, recovery-handler and
 deployed-runtime updates; see [security maintenance](/v/dev/dependency-maintenance).
 

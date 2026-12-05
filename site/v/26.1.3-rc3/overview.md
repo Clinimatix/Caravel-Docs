@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-statusCorrection: 2e2a10e57afa6df1edecf56584496cfe2fb88e47
+statusCorrection: 9ae596d6ab6e45e0b5d2771853af4341ea7a5564
 sourcePath: README.md
 ---
 
@@ -92,7 +92,7 @@ caravel route:list --project MyApp   # list your routes
 caravel doctor                       # check your setup
 ```
 
-To add Caravel to an existing application, install only the [packages you need](https://www.nuget.org/profiles/Clinimatix) with an exact version, for example `dotnet add package Clinimatix.Caravel.AspNetCore --version 26.1.3-rc3` once your feed contains it. Keep all first-party packages on the same version and deliberately review regenerated dependency locks. This RC2 maintenance candidate requires no database migration. [Upgrading from RC1](/v/26.1.3-rc3/upgrading) covers the earlier API additions and schema changes. [GitHub release ZIPs](https://github.com/Clinimatix/Caravel/releases) remain available for [local-feed installation](/v/26.1.3-rc3/release-policy#using-a-release-zip).
+To add Caravel to an existing application, install only the [packages you need](https://www.nuget.org/profiles/Clinimatix) with an exact version, for example `dotnet add package Clinimatix.Caravel.AspNetCore --version 26.1.3-rc3`. Keep all first-party packages on the same version and deliberately review regenerated dependency locks. [Upgrading from RC1](/v/26.1.3-rc3/upgrading) covers the earlier API additions and schema changes. [GitHub release ZIPs](https://github.com/Clinimatix/Caravel/releases) remain available for [local-feed installation](/v/26.1.3-rc3/release-policy#using-a-release-zip).
 
 ## Learn more
 

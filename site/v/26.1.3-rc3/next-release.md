@@ -1,22 +1,19 @@
 ---
 title: "RC3 qualification plan"
-statusCorrection: 2e2a10e57afa6df1edecf56584496cfe2fb88e47
+statusCorrection: 9ae596d6ab6e45e0b5d2771853af4341ea7a5564
 sourcePath: docs/NEXT-RELEASE.md
 ---
 
-# Next candidate and first stable release
+# Published RC3 and first stable release
 
-**Release status.** [26.1.3-rc3](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.3-rc3) is published. The planning milestones below describe the work leading to this release and the remaining work toward stable.
-
-
-The published candidate is **26.1.3-rc3**, with **26.1.3** as the minimum first stable version.
-The stable version remains a planning target. Before release, check the highest
-published 26.1 patch: if maintenance advances it, carry that higher numeric floor into RC3
-and stable. Never replace published packages or move tags. See [release policy](/v/26.1.3-rc3/release-policy).
+[26.1.3-rc3](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.3-rc3) is published.
+The minimum first-stable version is **26.1.3**. Before release, check the highest published
+26.1 patch and carry any higher numeric floor into subsequent releases. Never replace
+published packages or move tags. See [release policy](/v/26.1.3-rc3/release-policy).
 
 ## Bounded RC3 scope
 
-Settle and qualify these additive APIs together with the existing 26.1 application foundation:
+RC3 adds these APIs alongside the existing 26.1 application foundation:
 
 - Ordered, count-free Clarion query slices, preserving caller filtering and ordering.
 - Validated transactional mail/notification staging through the existing application outbox.
@@ -29,11 +26,11 @@ Settle and qualify these additive APIs together with the existing 26.1 applicati
 - Integration and qualification of Fathom application-tool contracts and the agent manifest
   foundation; the model-free development foundation is required for the first stable release.
 
-These APIs are combined in the qualification candidate. They shipped in RC3 after combined qualification. Passing
-individual feature checks does not satisfy the combined release gates below. Installer
-website serving and application adoption require their own acceptance evidence.
+RC3 combines these APIs. Individual feature checks do not establish readiness for a
+subsequent release. Installer serving and application adoption have their own acceptance
+evidence and must be verified separately for the selected release.
 
-The candidate retains the .NET10 baseline and existing durable job wire contracts. Application
+RC3 retains the .NET 10 baseline and existing durable job wire contracts. Application
 recipient selection, invitation validity, opt-out and authorization remain application-owned.
 Synchronous dispatch is opt-in and does not replace durable enqueue or transactional staging.
 
@@ -85,10 +82,9 @@ exercises these static boundaries through the selected Bosun shim and binds its 
 the consumed package hash. Complete exact-candidate CI and provenance review remain required;
 this check does not establish participating-application acceptance or network MCP behavior.
 
-An opt-in [in-process application tool registry](/v/26.1.3-rc3/fathom-tools) is in development
-ahead of the network transport. The candidate includes its in-process contracts; network
-MCP remains later work. Qualify a synthetic consumer, trusted principal binding, resource-level
-denial, cancellation and safe error presentation before adding a transport.
+RC3 includes an opt-in [in-process application tool registry](/v/26.1.3-rc3/fathom-tools).
+Network MCP remains later work. Its design must cover caller authentication, resource-level
+authorization, cancellation and safe error presentation.
 The compiled [application-policy example](https://github.com/Clinimatix/Caravel/blob/2e2a10e57afa6df1edecf56584496cfe2fb88e47/samples/FathomPolicy/README.md) covers trusted
 scope binding, forged tenant/resource denial, separate read/write grants, permission
 revocation between calls, concurrent scope isolation and safe application errors.
