@@ -7,7 +7,7 @@ sourcePath: CONTRIBUTING.md
 
 Thanks for helping make Caravel better. Bug reports, fixes, documentation improvements, and ideas are all welcome.
 
-Caravel is maintained by Clinimatix, LLC under the [MIT license](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/LICENSE). Please keep existing authorship and license notices intact.
+Caravel is maintained by Clinimatix, LLC under the [MIT license](https://github.com/Clinimatix/Caravel/blob/c3272e7870eed716c20a5d6a45e0e65fef9557e8/LICENSE). Please keep existing authorship and license notices intact.
 
 ## Reporting a bug
 
@@ -25,7 +25,7 @@ Caravel is maintained by Clinimatix, LLC under the [MIT license](https://github.
 
 ## Making a change
 
-For a small fix (a typo, a clear bug, a doc correction), just open a pull request. Link the issue if there is one.
+For a small bug fix or documentation correction, open a pull request. Link the issue if there is one.
 
 For anything bigger, such as a new feature, a public API change, or a new dependency, please open an issue first so we can agree on the approach. The [design and roadmap](/v/dev/roadmap) page explains the principles Caravel follows.
 
@@ -52,4 +52,4 @@ SQLite tests always run. SQL Server and PostgreSQL tests are skipped unless you 
 
 ## After you open a pull request
 
-A maintainer will review it. In the description, mention which checks you ran locally and any platforms you couldn't test. Maintainers arrange additional verification checkpoints as needed; every release requires passing cross-platform CI on its exact commit. See [versions and releases](/v/dev/release-policy) for how changes ship.
+A maintainer will review it. In the description, mention which checks you ran locally and any platforms you couldn't test. Each release must pass cross-platform CI on the commit being released. See [versions and releases](/v/dev/release-policy) for how changes ship.

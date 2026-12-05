@@ -43,7 +43,7 @@ app.MapCaravelAccountEndpoints<IdentityUser>("/auth", new AccountEndpointOptions
 });
 ```
 
-`AllowRegistration` defaults to `false`. Opt in only when the app should accept new accounts. The routes work with a user class that has a parameterless constructor, an Identity email store, security stamps, authenticator keys and recovery-code support. Identity's standard EF store supplies those capabilities. Register `IEmailSender<TUser>` to deliver native Identity messages; the sample's [adapter](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/samples/Caravel.Identity/AccountMailSender.cs) connects it to [Caravel Mail](/v/dev/mail). Auth itself has no mail-transport dependency.
+`AllowRegistration` defaults to `false`. Opt in only when the app should accept new accounts. The routes work with a user class that has a parameterless constructor, an Identity email store, security stamps, authenticator keys and recovery-code support. Identity's standard EF store supplies those capabilities. Register `IEmailSender<TUser>` to deliver native Identity messages; the sample's [adapter](https://github.com/Clinimatix/Caravel/blob/c3272e7870eed716c20a5d6a45e0e65fef9557e8/samples/Caravel.Identity/AccountMailSender.cs) connects it to [Caravel Mail](/v/dev/mail). Auth itself has no mail-transport dependency.
 
 The two configured URLs are trusted application pages, not API callbacks. They must be absolute HTTPS addresses without credentials, query strings or fragments. Caravel appends `email` and a URL-safe `token`; it never builds these links from the request's Host header. Each page reads those values, obtains an antiforgery token, and posts to the appropriate API route. Build those pages in your application's UI, avoid third-party assets on token-bearing pages, and don't record tokens in analytics or logs.
 
@@ -70,7 +70,7 @@ Confirmation and reset tokens come from native Identity token providers. A succe
 
 Password login must return a distinct pending result when `PasswordSignInAsync` reports `RequiresTwoFactor`; the sample returns 202 with `{ "requiresTwoFactor": true }`. Identity issues a five-minute continuation cookie, which does not authorize application requests. Submit a TOTP authenticator code or a single-use recovery code to `/mfa/login` using that browser's cookies. Both invalid-code paths enforce account lockout. Caravel binds the continuation cookie to the security stamp, so revoking sessions also invalidates unfinished logins.
 
-Enrollment requires an authenticated account and its current password. Show `sharedKey` only to that user, let them add it to their authenticator, then submit a current code to enable MFA. The framework delegates key generation and TOTP verification to Identity. There is no SMS fallback or custom cryptography.
+Enrollment requires an authenticated account and its current password. Show `sharedKey` only to that user, let them add it to their authenticator, then submit a current code to enable MFA. Identity generates the key and verifies the time-based codes. A user who loses their authenticator needs a recovery code.
 
 Save the recovery codes when they are first returned. Enabling MFA, replacing recovery codes and disabling MFA sign the caller out and revoke other sessions. Replacing codes or disabling MFA requires both the current password and an authenticator code or an unused recovery code. To rotate an authenticator key, disable and enroll again; MFA is off between those steps. Each recovery code is consumed once: recovering a lost authenticator requires one code for sign-in and another for disabling MFA or replacing the remaining codes. Losing both the authenticator and the recovery codes needs an application-owned, verified account-recovery process; this package does not supply an administrative bypass.
 
@@ -101,7 +101,7 @@ Use `TypedResults` for API responses so ASP.NET Core can recognize the endpoint 
 
 For password sign-in, call `SignInManager.PasswordSignInAsync` with `lockoutOnFailure: true`. Return the same failure response for unknown users, bad passwords, unconfirmed email and locked accounts. Handle two-factor sign-in explicitly if your app enables it; a two-factor-required result is not a successful login.
 
-Cookie-authenticated mutations need antiforgery protection, including login and logout. `UseAntiforgery` alone doesn't validate an arbitrary JSON endpoint. The [Identity sample](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/samples/Caravel.Identity/Program.cs) issues a token and explicitly validates it before every JSON mutation. Fetch a new token after signing in or out because tokens are tied to the current identity. [ASP.NET Core antiforgery guidance](https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0)
+Cookie-authenticated mutations need antiforgery protection, including login and logout. `UseAntiforgery` alone doesn't validate an arbitrary JSON endpoint. The [Identity sample](https://github.com/Clinimatix/Caravel/blob/c3272e7870eed716c20a5d6a45e0e65fef9557e8/samples/Caravel.Identity/Program.cs) issues a token and explicitly validates it before every JSON mutation. Fetch a new token after signing in or out because tokens are tied to the current identity. [ASP.NET Core antiforgery guidance](https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0)
 
 `SignOutAsync` clears the current browser's cookie. It doesn't revoke copies of that cookie. Use `UserManager.UpdateSecurityStampAsync(user)` when you need to invalidate previously issued cookies, such as after revoking account access. Password changes update the stamp too.
 
@@ -118,8 +118,13 @@ $env:Caravel__IdentityDatabase = Join-Path (Get-Location) 'artifacts/identity-de
 dotnet tool restore
 dotnet ef database update --project samples/Caravel.Identity --context IdentityContext
 dotnet ef database update --project samples/Caravel.Identity --context QueueDbContext
+```
 
-# Use a made-up account and a password created just for this demo.
+### Create a demo user
+
+In the same PowerShell session, create an account in the database you just prepared. Choose a new password for this demo account.
+
+```powershell
 $env:CARAVEL_DEMO_USER = 'demo@example.invalid'
 $env:CARAVEL_DEMO_PASSWORD = Read-Host 'Demo password (12+ characters)' -MaskInput
 try {
@@ -127,6 +132,11 @@ try {
 } finally {
     Remove-Item Env:CARAVEL_DEMO_PASSWORD, Env:CARAVEL_DEMO_USER
 }
+```
+
+### Start the Identity sample
+
+```powershell
 dotnet run --project samples/Caravel.Identity -- --urls https://localhost:7246
 ```
 

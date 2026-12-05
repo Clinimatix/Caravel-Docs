@@ -1,10 +1,10 @@
 # Build a web checklist
 
-Save your first task in a Razor page. A Caravel provider will give every request access to the same checklist.
+Build a Razor page where visitors can add and complete tasks. Everyone sees the same list until the app restarts.
 
 ## Create the project
 
-Use a serviced .NET 10 SDK (10.0.404 or later in the 10.0 line). Open a terminal in an empty parent folder and run:
+Use .NET SDK 10.0.404 or a later 10.0 patch. Open a terminal in an empty parent folder and run:
 
 ```sh
 dotnet new web -n ShipWeb --framework net10.0 --no-restore
@@ -93,7 +93,7 @@ public class Checklist
 
 ## Wire up the application
 
-Register that provider with AddCaravel, then map Razor Pages. The final route-export line lets Bosun inspect the routes you mapped. Replace `Program.cs` with the following.
+Replace `Program.cs` to register the checklist provider and map the page. The call to `ExportCaravelRoutesAsync` lets `caravel route:list` inspect those routes.
 
 ```csharp
 using Caravel.AspNetCore;
@@ -143,7 +143,7 @@ public class IndexModel(Checklist checklist) : PageModel
 
 ## Index.cshtml
 
-Create the page. Razor renders each task as text and the form tag helper supplies the antiforgery token for each POST. Replace `Pages/Index.cshtml` with the following.
+Replace `Pages/Index.cshtml` with the forms for adding and updating tasks. The Razor form tag helper supplies the antiforgery token for each POST.
 
 ```html
 @page
@@ -184,7 +184,7 @@ Create the page. Razor renders each task as text and the form tag helper supplie
 
 ## checklist.css
 
-Add the stylesheet under wwwroot. UseStaticFiles serves it at /checklist.css. Create `wwwroot/checklist.css` with the following.
+Create the `wwwroot` folder and add `checklist.css` inside it. The page loads the stylesheet from `/checklist.css`.
 
 ```css
 * { box-sizing: border-box; }

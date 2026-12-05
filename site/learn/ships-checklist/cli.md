@@ -1,10 +1,10 @@
 # Build a command-line checklist
 
-Record a task in one terminal command and complete it in another. A Caravel event connects completion to a printable receipt.
+Add a task in one terminal command and complete it in another. A Caravel event listener prints the title of the completed task.
 
 ## Create the project
 
-Use a serviced .NET 10 SDK (10.0.404 or later in the 10.0 line). Open a terminal in an empty parent folder and run:
+Use .NET SDK 10.0.404 or a later 10.0 patch. Open a terminal in an empty parent folder and run:
 
 ```sh
 dotnet new console -n ShipCli --framework net10.0 --no-restore
@@ -32,7 +32,7 @@ Replace `ShipCli.csproj` with the following package references and project setti
 
 ## Wire up the application
 
-Read the command arguments first. The list command reads the file, while add and complete save the updated list. Once a completion is saved, the dispatcher runs PrintReceipt in the current scope. A second completion leaves the task unchanged. Replace `Program.cs` with the following.
+Replace `Program.cs` with the command handlers below. Run the commands from the same directory so they use the same `checklist.json` file. Completing a task saves the change, then publishes an event that prints a receipt. Completing it again prints nothing.
 
 ```csharp
 using System.Text.Json;
@@ -123,4 +123,4 @@ dotnet run -- complete 1
 dotnet run -- list
 ```
 
-In a fresh folder the first list shows `1 [ ] Check the weather`. Completing it prints `Completed: Check the weather`. Running list again shows `1 [x] Check the weather`. Try adding a second task, then completing it by its ID. The JSON file lives in the directory where you run the commands.
+In a fresh folder the first list shows `1 [ ] Check the weather`. Completing it prints `Completed: Check the weather`. Running list again shows `1 [x] Check the weather`. Try adding a second task, then completing it by its ID.

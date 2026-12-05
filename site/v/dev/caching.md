@@ -5,7 +5,7 @@ sourcePath: docs/CACHING.md
 
 # Caching
 
-Caravel apps can use .NET's caching services directly. Start with `IDistributedCache` when you want the same application code to work with an in-memory or shared database cache. There is no separate Caravel cache package or facade yet.
+Caravel apps can use .NET's caching services directly. Start with `IDistributedCache` when you want the same application code to work with an in-memory or shared database cache.
 
 ## Start in memory
 
