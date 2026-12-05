@@ -7,7 +7,7 @@ sourcePath: CONTRIBUTING.md
 
 Thanks for helping make Caravel better. Bug reports, fixes, documentation improvements, and ideas are all welcome.
 
-Caravel is maintained by Clinimatix, LLC under the [MIT license](https://github.com/Clinimatix/Caravel/blob/c3272e7870eed716c20a5d6a45e0e65fef9557e8/LICENSE). Please keep existing authorship and license notices intact.
+Caravel is maintained by Clinimatix, LLC under the [MIT license](https://github.com/Clinimatix/Caravel/blob/4f13afd15c956b14397a59ee10a43f4119d4e7c7/LICENSE). Please keep existing authorship and license notices intact.
 
 ## Reporting a bug
 

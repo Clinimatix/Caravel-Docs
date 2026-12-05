@@ -62,4 +62,4 @@ services.AddCaravelEvents();
 
 The fake records messages without running listeners. Its `DispatchedEvents` property returns a snapshot you can inspect with your preferred test library. Register it before `AddCaravelEvents`, or use DI's `Replace` helper afterward.
 
-The [Identity sample](https://github.com/Clinimatix/Caravel/blob/c3272e7870eed716c20a5d6a45e0e65fef9557e8/samples/Caravel.Identity/Program.cs) shows a saved note followed by an event. Its tests verify that a listener sees the same scoped context and the already-saved record.
+The [Identity sample](https://github.com/Clinimatix/Caravel/blob/4f13afd15c956b14397a59ee10a43f4119d4e7c7/samples/Caravel.Identity/Program.cs) shows a saved note followed by an event. Its tests verify that a listener sees the same scoped context and the already-saved record.

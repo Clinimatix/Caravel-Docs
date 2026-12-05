@@ -3,7 +3,7 @@
     "id": "dev",
     "label": "Development",
     "candidate": "26.1.3-rc3",
-    "commit": "c3272e7870eed716c20a5d6a45e0e65fef9557e8",
+    "commit": "4f13afd15c956b14397a59ee10a43f4119d4e7c7",
     "released": false,
     "navigation": [
       {

@@ -8,7 +8,7 @@ sourcePath: docs/INSTALLER.md
 The standalone PowerShell 7 installer for Bosun is available at
 `https://caravel.clinimatix.com/install.ps1`. Use it to install the `caravel` command for a specific release. For application libraries, follow the [NuGet instructions](/v/dev/release-policy#using-prerelease-packages).
 
-Inspect the [installer source](https://github.com/Clinimatix/Caravel/blob/c3272e7870eed716c20a5d6a45e0e65fef9557e8/scripts/install.ps1) and verify the digest below before
+Inspect the [installer source](https://github.com/Clinimatix/Caravel/blob/4f13afd15c956b14397a59ee10a43f4119d4e7c7/scripts/install.ps1) and verify the digest below before
 executing it. Existing applications need their own dependency, recovery-handler and
 deployed-runtime updates; see [security maintenance](/v/dev/dependency-maintenance).
 

@@ -104,7 +104,7 @@ app.MapPost("/api/greetings", (GreetingRequest request) => new { message = $"Hel
 public sealed record GreetingRequest([property: Required, StringLength(100, MinimumLength = 2)] string Name);
 ```
 
-The [sample app](https://github.com/Clinimatix/Caravel/blob/c3272e7870eed716c20a5d6a45e0e65fef9557e8/samples/Caravel.App/Program.cs) shows this working end to end.
+The [sample app](https://github.com/Clinimatix/Caravel/blob/4f13afd15c956b14397a59ee10a43f4119d4e7c7/samples/Caravel.App/Program.cs) shows this working end to end.
 
 ## HTTP defaults
 

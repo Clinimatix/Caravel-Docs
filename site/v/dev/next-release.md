@@ -84,7 +84,7 @@ this check does not establish participating-application acceptance or network MC
 RC3 includes an opt-in [in-process application tool registry](/v/dev/fathom-tools).
 Network MCP remains later work. Its design must cover caller authentication, resource-level
 authorization, cancellation and safe error presentation.
-The compiled [application-policy example](https://github.com/Clinimatix/Caravel/blob/c3272e7870eed716c20a5d6a45e0e65fef9557e8/samples/FathomPolicy/README.md) covers trusted
+The compiled [application-policy example](https://github.com/Clinimatix/Caravel/blob/4f13afd15c956b14397a59ee10a43f4119d4e7c7/samples/FathomPolicy/README.md) covers trusted
 scope binding, forged tenant/resource denial, separate read/write grants, permission
 revocation between calls, concurrent scope isolation and safe application errors.
 Core's service-package consumer suite exercises this same example; run it against
