@@ -5,7 +5,7 @@ sourcePath: docs/STORAGE.md
 
 # Local storage disks
 
-`Clinimatix.Caravel.Storage` gives your app named storage disks that stream files instead of loading them into memory. This guide covers the local filesystem driver. The RC2 candidate also provides an optional [Azure Blob adapter](/v/dev/azure-storage); S3 remains on the [roadmap](/v/dev/roadmap).
+`Clinimatix.Caravel.Storage` gives your app named storage disks that stream files instead of loading them into memory. Use the local driver for an application-owned directory or the [Azure Blob adapter](/v/dev/azure-storage) for a private container.
 
 ## Register a disk
 

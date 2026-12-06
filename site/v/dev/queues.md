@@ -202,11 +202,11 @@ The outbox guarantees atomic **application change plus dispatch intent**, follow
 
 ## Further queue capabilities
 
-This driver covers durable enqueue, delayed work, scoped execution, renewable leases, retries, replay and transactional dispatch through an application outbox. In-memory and synchronous drivers, message-broker adapters, batches, chains and debouncing remain on the [roadmap](/v/dev/roadmap).
+This driver covers durable enqueue, delayed work, scoped execution, renewable leases, retries, replay and transactional dispatch through an application outbox. To exercise a handler without a queue database, use [synchronous dispatch](#immediate-jobs-for-development-and-tests). An in-memory queue, broker adapters, batches, chains and debouncing remain on the [roadmap](/v/dev/roadmap).
 
 ## Try the runnable worker sample
 
-[Caravel.Worker](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/samples/Caravel.Worker) is a small, complete worker. Three jobs add 1, 2 and 3 to a report. It keeps the queue in `queue.db` and results in `results.db`, both in a folder you choose. Like any Caravel app, it doesn't create its schema on startup, so you apply its two migrations first.
+[Caravel.Worker](https://github.com/Clinimatix/Caravel/blob/4f13afd15c956b14397a59ee10a43f4119d4e7c7/samples/Caravel.Worker) is a small, complete worker. Three jobs add 1, 2 and 3 to a report. It keeps the queue in `queue.db` and results in `results.db`, both in a folder you choose. Like any Caravel app, it doesn't create its schema on startup, so you apply its two migrations first.
 
 From the repository root, in PowerShell:
 
@@ -246,9 +246,9 @@ If the queue's database fails, the host stops. .NET's `RunAsync` returns normall
 
 The sample reads two settings that exist only to support these tests: `CARAVEL_WORKER_CRASH_AFTER_RESULT=1` makes it exit (code 73) right after saving a result, and `CARAVEL_WORKER_LEASE_SECONDS` shortens the lease (60 seconds by default). They're part of the sample, not the queue package.
 
-## Immediate jobs for development and tests (unreleased)
+## Immediate jobs for development and tests
 
-Register the same typed handler used by the durable queue, then opt into synchronous dispatch:
+In Caravel 26.1.3-rc3, you can run a registered job handler directly in a development session or test. Register the handler and enable synchronous dispatch:
 
 ```csharp
 services.AddQueueJob<GenerateReport, GenerateReportHandler>("reports.generate.v1");
@@ -267,4 +267,3 @@ This explicit development/test path has no database, hosted worker, durable rece
 scheduling or idempotency guarantee. Calling twice runs twice. It does not enlist in the
 caller's dependency-injection scope or transaction. Use the transactional outbox when work
 must wait for an application commit, and the database queue when it must survive a restart.
-No existing enqueue or staging API changes driver automatically.

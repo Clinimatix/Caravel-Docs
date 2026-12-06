@@ -5,7 +5,7 @@ sourcePath: docs/SERVICE-AUTHENTICATION.md
 
 # Authenticate service requests with bearer tokens
 
-When other services or apps call your API with access tokens, use ASP.NET Core's JWT bearer handler directly. It checks that each token was issued by the identity provider you trust, and ASP.NET Core authorization policies then decide what the caller may do. You don't need a Caravel wrapper for any of this.
+When other services or apps call your API with access tokens, use ASP.NET Core's JWT bearer handler directly. It checks that each token was issued by the identity provider you trust, and ASP.NET Core authorization policies then decide what the caller may do.
 
 This guide is for APIs that receive bearer tokens. For browser sign-in, see [local accounts](/v/dev/authentication) or [OpenID Connect](/v/dev/oidc-authentication). Caravel doesn't issue tokens; your identity provider does. Microsoft's [JWT bearer guidance](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-10.0) covers the handler in depth.
 

@@ -48,11 +48,11 @@ The method returns ASP.NET Core's `AuthenticationBuilder`. Its optional callback
 
 **Linux/macOS:** Negotiate can use Kerberos, but joining/configuring the realm and protecting its keytab are deployment work. Group roles need explicit LDAP configuration; do not assume Windows group behavior appears automatically.
 
-These requirements, including protocol and host differences, are covered in Microsoft's [Windows authentication guide](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/windowsauth?view=aspnetcore-10.0). This package does not change IIS, directory entries, SPNs, keytabs or OS settings. Bosun does not yet offer a `--auth windows` starter switch.
+For deployment instructions for your host, see Microsoft's [Windows authentication guide](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/windowsauth?view=aspnetcore-10.0).
 
 ## Protect browser requests
 
-Windows authentication does not remove the need for CSRF protection: browsers can attach ambient credentials to requests. Protect state-changing operations with antiforgery validation, just as you would with cookie authentication. JSON endpoints must call `IAntiforgery.ValidateRequestAsync` or use an endpoint filter that does so **before** changing data. Return a client error when validation fails; do not put mutations on GET routes. See the explicit JSON filter in [the Identity sample](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/samples/Caravel.Identity/Program.cs) and Microsoft's [antiforgery guidance](https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0).
+Windows authentication does not remove the need for CSRF protection: browsers can attach ambient credentials to requests. Protect state-changing operations with antiforgery validation, just as you would with cookie authentication. JSON endpoints must call `IAntiforgery.ValidateRequestAsync` or use an endpoint filter that does so **before** changing data. Return a client error when validation fails; do not put mutations on GET routes. See the explicit JSON filter in [the Identity sample](https://github.com/Clinimatix/Caravel/blob/4f13afd15c956b14397a59ee10a43f4119d4e7c7/samples/Caravel.Identity/Program.cs) and Microsoft's [antiforgery guidance](https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery?view=aspnetcore-10.0).
 
 There's no sign-out or session revocation with Windows authentication: the browser signs in with the user's Windows credentials on each connection. Disabling an account or changing group membership happens in your directory, and how quickly it takes effect depends on your directory and server setup.
 

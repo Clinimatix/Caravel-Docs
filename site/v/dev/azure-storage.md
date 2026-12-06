@@ -5,7 +5,7 @@ sourcePath: docs/AZURE-STORAGE.md
 
 # Azure Blob storage
 
-The `26.1.0-rc2` candidate adds `Clinimatix.Caravel.Storage.Azure`, an optional disk backed by the official Azure Blob SDK. It is not included in the published RC1 packages. Install it explicitly at the same exact version as your other Caravel packages, using a feed containing that version; see [candidate installation](/v/dev/release-policy#using-prerelease-packages). Core and local storage do not depend on Azure.
+Install `Clinimatix.Caravel.Storage.Azure` at the same version as your other Caravel packages to store files in Azure Blob Storage. The adapter is available starting with `26.1.0-rc2`. See [prerelease installation](/v/dev/release-policy#using-prerelease-packages).
 
 Use this adapter when an application needs private objects, streamed transfers and reads or deletes tied to a known object revision. The application supplies a `BlobContainerClient` for an existing container and owns its credentials, endpoint, retry policy and provisioning. Registration never creates containers, discovers credentials, changes public access or generates a SAS URL.
 
@@ -58,7 +58,7 @@ Native `RequestFailedException` status and error codes remain available: for exa
 
 ## Authorize a download
 
-The [compiled download example](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/docs/examples/AuthorizedBlobDownload.cs) resolves an application record by ID after authenticating the caller. Its application-owned `IDownloadRecords` implementation must query current membership, permissions and file eligibility and return the key/ETag for the accepted bytes. A key, an old claim or a previously issued link is insufficient authority.
+The [compiled download example](https://github.com/Clinimatix/Caravel/blob/4f13afd15c956b14397a59ee10a43f4119d4e7c7/docs/examples/AuthorizedBlobDownload.cs) resolves an application record by ID after authenticating the caller. Its application-owned `IDownloadRecords` implementation must query current membership, permissions and file eligibility and return the key/ETag for the accepted bytes. A key, an old claim or a previously issued link is insufficient authority.
 
 Map `AuthorizedBlobDownload.HandleAsync` behind your native authentication middleware and supply the policy store and disk. The example checks policy on every request before contacting storage. It serves a full attachment with a generated filename, `application/octet-stream`, `nosniff` and `no-store`, ignoring uploaded names, content types and client Range headers. A missing or replaced stored revision becomes a generic conflict response; provider failures receive a generic unavailable response. The adapter's separate ranged API remains available for applications that implement their own HTTP range policy.
 

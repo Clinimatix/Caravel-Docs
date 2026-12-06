@@ -12,7 +12,7 @@ import versions from './versions.json'
 import { withBase } from 'vitepress'
 </script>
 
-<ul><li v-for="version in versions" :key="version.id"><a :href="withBase(`/v/${version.id}/overview.html`)">{{ version.label }}</a> â€” {{ version.released ? (version.id.includes('-rc') ? 'Public Preview snapshot' : (version.id.includes('-') ? 'Milestone prerelease snapshot' : 'Release snapshot')) : `Unreleased snapshot; source version ${version.candidate}` }}</li></ul>
+<ul><li v-for="version in versions" :key="version.id"><a :href="withBase(`/v/${version.id}/overview.html`)">{{ version.label }}</a> &middot; {{ version.released ? (version.id.includes('-rc') ? 'Public Preview snapshot' : (version.id.includes('-') ? 'Milestone prerelease snapshot' : 'Release snapshot')) : `Unreleased snapshot; source version ${version.candidate}` }}</li></ul>
 
 <p v-if="!versions.some(version => version.released)">There are no published release snapshots yet. Development guidance may change before the first stable release.</p>
 
@@ -20,7 +20,7 @@ import { withBase } from 'vitepress'
 
 Caravel release candidates are **public previews**. The package version and Git tag retain the `-rcN` suffix; for example, Public Preview 1 is `26.1.0-rc1`. Each preview has its own source and documentation snapshot. Use previews to evaluate the framework and test integrations ahead of stable release, with a rollback plan.
 
-<a href="/releases/">Browse releases and preview notes â†’</a>
+<a href="/releases/">Browse releases and preview notes</a>
 
 ## Release families
 

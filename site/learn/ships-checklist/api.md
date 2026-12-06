@@ -4,7 +4,7 @@ Give another application a way to add and complete tasks. Clarion hands each req
 
 ## Create the project
 
-Use a serviced .NET 10 SDK (10.0.404 or later in the 10.0 line). Open a terminal in an empty parent folder and run:
+Use .NET SDK 10.0.404 or a later 10.0 patch. Open a terminal in an empty parent folder and run:
 
 ```sh
 dotnet new web -n ShipApi --framework net10.0 --no-restore
@@ -33,7 +33,7 @@ Replace `ShipApi.csproj` with the following package references and project setti
 
 ## Wire up the application
 
-Start with ChecklistItem and ChecklistDb at the bottom. AddClarion connects the context to SQLite. The init command creates the tables explicitly. Follow a POST through Models, Add, SaveChangesAsync and the 201 response. Compare that write with the read-only query behind GET /tasks. Replace `Program.cs` with the following.
+Replace `Program.cs` with the endpoints below. The `init` command creates the SQLite database and its tables. Once the server is running, `POST /tasks` saves a task and returns its ID. Use that ID to complete the task, then list tasks with `GET /tasks`.
 
 ```csharp
 using Caravel.AspNetCore;
@@ -111,4 +111,4 @@ Invoke-RestMethod "$api/$($item.id)/complete" -Method Put
 Invoke-RestMethod $api
 ```
 
-The POST returns the saved task and its Location. Completing it changes `complete` to `true`. Stop the server with Ctrl+C, run the same server command again, and list the tasks. Your completed task should still be there. Try sending an empty title and inspect the 400 response.
+The POST stores the saved task in `$item`. Its `id` identifies the task in the next command. Completing it changes `complete` to `true`. Stop the server with Ctrl+C, run the same server command again, and list the tasks. Your completed task should still be there. Try sending an empty title and inspect the 400 response.
