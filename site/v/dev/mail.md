@@ -92,12 +92,11 @@ SMTP acceptance is not proof of inbox delivery. A failed connection after accept
 
 Transport failures throw `MailDeliveryException` with a redacted message and no server-response inner exception. Cancellation remains `OperationCanceledException`. No credentials, message bodies or server diagnostics are logged by this package. Use your provider's delivery records when investigating delivery beyond SMTP acceptance.
 
-Native Identity confirmation/reset endpoints can use a normal `IEmailSender<TUser>` adapter around `IMailSender`; the [Identity sample](https://github.com/Clinimatix/Caravel/blob/9ae596d6ab6e45e0b5d2771853af4341ea7a5564/samples/Caravel.Identity/) demonstrates this composition. Mail does not depend on ASP.NET Core or require a particular account UI.
+Native Identity confirmation/reset endpoints can use a normal `IEmailSender<TUser>` adapter around `IMailSender`; the [Identity sample](https://github.com/Clinimatix/Caravel/blob/4f13afd15c956b14397a59ee10a43f4119d4e7c7/samples/Caravel.Identity/) demonstrates this composition. Mail does not depend on ASP.NET Core or require a particular account UI.
 
-## Stage mail with application changes (unreleased)
+## Stage mail with application changes
 
-When an application change and its message must commit together, use the existing
-[transactional outbox](/v/dev/queues) through `QueuedMail.StageAsync`. Register
+In `26.1.3-rc3`, use `QueuedMail.StageAsync` to save a change and its outgoing message in the same database transaction. The [transactional outbox](/v/dev/queues) holds the message until a relay forwards it to the queue. Register
 `AddCaravelOutbox<AppDbContext>()`, include `AddCaravelOutbox()` in that context's model,
 and deliberately prepare its schema. Mail jobs, the database queue and an `IMailSender`
 still require their ordinary registrations.

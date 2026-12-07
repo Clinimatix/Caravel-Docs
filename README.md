@@ -19,7 +19,7 @@ Open the preview URL with `/docs/` appended. `npm run dev` provides live updates
 
 Product guides live alongside the [framework source](https://github.com/Clinimatix/Caravel/tree/main/docs). Edit them there and import a reviewed commit here. The site builds entirely from committed snapshots; it needs no framework checkout, network source fetch or .NET build.
 
-- `scripts/catalog.mjs` lists the public documents to import and their navigation groups. Add new guides here deliberately.
+- `scripts/catalog.mjs` lists the public documents to import and their navigation groups. Add new framework guides here to include them in the next import.
 - `site/v/dev/` is the replaceable development snapshot. Do not hand-edit it.
 - `site/v/<version>/` holds an exact release snapshot. Existing release imports are never overwritten.
 - `site/versions.json` records each snapshot's version and source commit. Navigation and the version selector read this manifest.
@@ -28,19 +28,25 @@ Product guides live alongside the [framework source](https://github.com/Clinimat
 ## Update development documentation
 
 ```sh
+# From the framework checkout
 node <documentation-checkout>/scripts/sync.mjs . <reviewed-commit> dev
+
+# From the documentation checkout
 npm test
 npm run build
 ```
 
-Run the import command with the framework checkout as the current directory. Run the documentation tests and build from this documentation checkout. The importer reads only the public document allowlist from Git, not uncommitted files. It rewrites cross-links into the same documentation version and pins source-code links to the imported commit. Review the entire imported diff for accuracy and audience before committing. Keep the introduction and product website's release wording aligned with the new snapshot.
+The importer reads only the public document allowlist from Git, not uncommitted files. It rewrites cross-links into the same documentation version and pins source-code links to the imported commit. Review the entire imported diff for accuracy and audience before committing. Keep the introduction and product website's release wording aligned with the new snapshot.
 
 ## Add release documentation
 
 After a framework version has actually been published and its tag fetched:
 
 ```sh
+# From the framework checkout
 node <documentation-checkout>/scripts/sync.mjs . v<version> <version>
+
+# From the documentation checkout
 npm test
 npm run build
 ```
