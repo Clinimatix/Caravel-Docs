@@ -6,6 +6,8 @@ title: Documentation
 
 Use Caravel to build ASP.NET Core apps on .NET 10 LTS. Bosun is the `caravel` command-line tool. Clarion adds data access on EF Core.
 
+Explore the components and packages for [Public Preview 3](components/26.1.3-rc3.md) or [unreleased development](components/dev.md).
+
 ::: info 26.1 Public Preview 3
 **26.1.3-rc3** is available on NuGet. Use Fathom to inspect a project or expose tools inside your app. Your app decides who can run each tool. [Release notes](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.3-rc3) · [Compatibility and adoption](v/26.1.3-rc3/release-policy.md).
 :::
@@ -84,4 +86,4 @@ See the [roadmap](v/26.1.3-rc3/roadmap.md) for remaining limits and future work,
 
 ## Explore Fathom
 
-[Inspect a project or use application tools](v/26.1.3-rc3/fathom-tools.md) with RC3. The [Bosun installer guide](v/26.1.3-rc3/installer.md) includes the verified PowerShell installation command.
+[Choose a Fathom workflow](components/26.1.3-rc3.md#fathom) with RC3. The [Bosun installer guide](v/26.1.3-rc3/installer.md) includes the verified PowerShell installation command.

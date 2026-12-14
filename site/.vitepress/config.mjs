@@ -2,7 +2,10 @@ import { defineConfig } from 'vitepress';
 import { readFileSync } from 'node:fs';
 const versions = JSON.parse(readFileSync(new URL('../versions.json', import.meta.url), 'utf8'));
 const defaultVersion = versions.find(version => version.released)?.id ?? 'dev';
-const sidebarFor = version => versions.find(v => v.id === version).navigation.map(({ text, items }) => ({ text, collapsed: false, items: items.map(({ slug, title }) => ({ text: title, link: `/v/${version}/${slug}` })) }));
+const sidebarFor = version => [
+  ...(['26.1.3-rc3', 'dev'].includes(version) ? [{ text: 'Component directory', link: `/components/${version}` }] : []),
+  ...versions.find(v => v.id === version).navigation.map(({ text, items }) => ({ text, collapsed: false, items: items.map(({ slug, title }) => ({ text: title, link: `/v/${version}/${slug}` })) }))
+];
 export default defineConfig({
   base: '/docs/',
   title: 'Clinimatix Caravel',
@@ -19,7 +22,7 @@ export default defineConfig({
     socialLinks: [{ icon: 'github', link: 'https://github.com/Clinimatix/Caravel' }],
     search: { provider: 'local' },
     outline: { label: 'On this page', level: [2, 3] },
-    sidebar: { '/': sidebarFor(defaultVersion), ...Object.fromEntries(versions.map(version => [`/v/${version.id}/`, sidebarFor(version.id)])) },
+    sidebar: { '/components/dev': sidebarFor('dev'), '/components/26.1.3-rc3': sidebarFor('26.1.3-rc3'), '/': sidebarFor(defaultVersion), ...Object.fromEntries(versions.map(version => [`/v/${version.id}/`, sidebarFor(version.id)])) },
     footer: { message: 'Open source under the MIT license.', copyright: 'Copyright © Clinimatix, LLC' }
   }
 });
