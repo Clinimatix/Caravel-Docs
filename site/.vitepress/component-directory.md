@@ -8,7 +8,7 @@ Clarion is the optional EF Core data layer. Use it in an existing .NET app to [q
 
 ## Bosun
 
-The Bosun CLI is the tool you run as `caravel`. [Install Bosun and create an app with caravel new][overview-quick-start], or use the [PowerShell installer][installer].
+The Bosun CLI is the tool you run as `caravel`. [Install Bosun and create an app with caravel new][overview-quick-start]. The [PowerShell installer guide][installer] describes the 26.1.3-rc3 catalog.
 
 ## Fathom
 
@@ -35,7 +35,7 @@ Network MCP and hosted model workflows are future work.
 
 ### Clinimatix.Caravel.Bosun
 
-[Install the caravel command-line tool to create and inspect projects.][installer]
+[Install the caravel command-line tool to create and inspect projects.][overview-quick-start]
 
 ### Clinimatix.Caravel.Auth
 

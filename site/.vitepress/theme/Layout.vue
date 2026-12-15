@@ -5,7 +5,9 @@ import DefaultTheme from 'vitepress/theme';
 import versions from '../../versions.json';
 const { page, frontmatter } = useData();
 const current = computed(() => versions.find(v => page.value.relativePath.startsWith(`v/${v.id}/`)));
-const latestRelease = versions.find(version => version.released);
+const latestRelease = computed(() => versions.find(version =>
+  version.securityUpdate && version.id.split('-')[1] === current.value?.id.split('-')[1]
+));
 const slug = computed(() => page.value.relativePath.split('/').at(-1).replace(/\.md$/, ''));
 function changeVersion(event) {
   const version = versions.find(v => v.id === event.target.value);
