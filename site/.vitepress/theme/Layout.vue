@@ -24,6 +24,9 @@ function changeVersion(event) {
         <p class="custom-block-title">Security maintenance available</p>
         <p>This is a historical documentation snapshot. Use <a :href="withBase(`/v/${latestRelease.id}/dependency-maintenance.html`)">{{ latestRelease.id }} security guidance</a> for current fixes and application upgrade steps. The historical package and source snapshot remain unchanged.</p>
       </div>
+      <aside v-if="current?.id === '26.1.4-rc2' && current.nugetPublished && ['overview', 'release-policy', 'getting-started', 'upgrading'].includes(slug)" class="custom-block info" aria-label="RC2 package availability">
+        <p>All 13 Caravel packages for <strong>{{ current.id }}</strong> are available on <a href="https://www.nuget.org/profiles/Clinimatix">NuGet</a>. Install <a href="https://www.nuget.org/packages/Clinimatix.Caravel.Bosun/26.1.4-rc2">Bosun</a> and your libraries at this exact version or <a :href="withBase(`/v/${current.id}/release-policy.html#using-a-release-zip`)">use the release ZIP</a>.</p>
+      </aside>
       <div v-if="frontmatter.availabilityCorrection" class="custom-block info">
         <p class="custom-block-title">NuGet installation update</p>
         <p>These RC1 packages are now available on nuget.org. Installation guidance reflects a <a :href="`https://github.com/Clinimatix/Caravel/commit/${frontmatter.availabilityCorrection}`">reviewed documentation correction</a>; the release version, API behavior and package payloads are unchanged.</p>
