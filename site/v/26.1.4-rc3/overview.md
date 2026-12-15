@@ -41,7 +41,7 @@ await app.RunAsync();
 - **Application services.** Service providers, async startup, `.env` configuration, built-in validation, consistent HTTP errors, and queue metrics through standard .NET diagnostics.
 - **Starters and samples.** Razor and API starters, an optional Identity starter with a browser command flow, data and worker samples, and an [authenticated backend sample](/v/26.1.4-rc3/backend-sample) that takes you from sign-in to durable processing to reporting.
 
-Get all 13 packages from the [26.1.4-rc3 release ZIP](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.4-rc3).
+Get all 13 packages from [NuGet](https://www.nuget.org/profiles/Clinimatix) or the [26.1.4-rc3 release ZIP](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.4-rc3).
 
 | Package | What it gives you |
 | --- | --- |
@@ -63,7 +63,7 @@ Get all 13 packages from the [26.1.4-rc3 release ZIP](https://github.com/Clinima
 
 Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). The starter uses HTTPS. If you haven't set up a local development certificate, run `dotnet dev-certs https --trust`.
 
-[Configure a local package feed](/v/26.1.4-rc3/release-policy#using-a-release-zip) or use a feed containing this version. From the directory where you want to create `MyApp`, install Bosun (the `caravel` CLI), create a Razor app and start it. Pin the tool and packages to the same release, using `26.1.4-rc3`.
+Use [Bosun from NuGet](https://www.nuget.org/packages/Clinimatix.Caravel.Bosun/26.1.4-rc3) or [configure a local package feed](/v/26.1.4-rc3/release-policy#using-a-release-zip). From the directory where you want to create `MyApp`, install Bosun (the `caravel` CLI), create a Razor app and start it. Pin the tool and packages to the same release, using `26.1.4-rc3`.
 
 ```powershell
 dotnet tool install --global Clinimatix.Caravel.Bosun --version 26.1.4-rc3

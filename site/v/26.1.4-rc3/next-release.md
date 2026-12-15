@@ -21,7 +21,7 @@ RC3 adds these APIs alongside the existing 26.1 application foundation:
   regression coverage for data minimization and execution boundaries.
 
 - A verified PowerShell Bosun installer with explicit stable/prerelease or pinned selection,
-  isolated version directories and a reviewed public `/install.ps1` serving path. See [installer](/v/26.1.4-rc3/installer).
+  isolated version directories and a reviewed public `/install.ps1` serving path. See the [26.1.3-rc3 installer catalog](/v/26.1.4-rc3/installer).
 - Integration and qualification of Fathom application-tool contracts and the agent manifest
   foundation; the model-free development foundation is required for the first stable release.
 

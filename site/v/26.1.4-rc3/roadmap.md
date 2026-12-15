@@ -77,7 +77,7 @@ An optional [Azure Blob adapter](/v/26.1.4-rc3/azure-storage) supplies create-on
 
 ### RC3 additions
 
-RC3 includes ordered query slices, transactional mail and notification staging, and explicit synchronous job dispatch. Bosun's [PowerShell installer](/v/26.1.4-rc3/installer) supports verified, version-specific setup. The [Fathom tool registry](/v/26.1.4-rc3/fathom-tools) runs inside the application and uses its authorization rules. Bosun exports a model-free project manifest for development tools.
+RC3 includes ordered query slices, transactional mail and notification staging, and explicit synchronous job dispatch. Use the [release ZIP](/v/26.1.4-rc3/release-policy#using-a-release-zip) for Bosun 26.1.4-rc3. The [PowerShell catalog](/v/26.1.4-rc3/installer) covers 26.1.3-rc3. The [Fathom tool registry](/v/26.1.4-rc3/fathom-tools) runs inside the application and uses its authorization rules. Bosun exports a model-free project manifest for development tools.
 
 See the [RC3 scope and first stable release criteria](/v/26.1.4-rc3/next-release) for package, upgrade and application checks. Network MCP and model workflows remain future work.
 

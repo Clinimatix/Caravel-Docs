@@ -22,7 +22,7 @@ These commands use Bosun `26.1.4-rc3`. Run them from the directory where you wan
 | `caravel doctor` | Checks the installed SDK and optional tools. |
 | `caravel schema --json` | Describes the CLI commands, their arguments and their effects. |
 
-To run Bosun from a framework checkout, use the [source commands in the quick start](/v/26.1.4-rc3/overview#quick-start). For a version-specific installation that preserves your PATH, see the [PowerShell installer](/v/26.1.4-rc3/installer).
+To run Bosun from a framework checkout, use the [source commands in the quick start](/v/26.1.4-rc3/overview#quick-start). Install Bosun 26.1.4-rc3 from the [release ZIP](/v/26.1.4-rc3/release-policy#using-a-release-zip). The [PowerShell installer](/v/26.1.4-rc3/installer) covers the older 26.1.3-rc3 catalog.
 
 For scripts and tools, `schema --json` describes each argument and option: its .NET `type`, whether it's `required`, and its `arity` (how many values it takes). Each command also lists its `effects`, such as whether it runs your app's code or changes a database, so check those before automating it.
 

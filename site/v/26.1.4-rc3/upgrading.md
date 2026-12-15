@@ -7,7 +7,7 @@ sourcePath: docs/UPGRADING.md
 
 Use the [published RC3 release](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.4-rc3) to upgrade an existing .NET 10 application. This servicing patch requires no database migration. Review the [Identity and storage dependency updates](/v/26.1.4-rc3/dependency-maintenance) before upgrading. Applications coming from RC1 can also adopt the Identity starter and optional Azure Blob storage introduced in RC2. Review your application's policies, migrations and transport configuration before using those additions.
 
-Use a configured feed containing `26.1.4-rc3`. Get the packages from the [GitHub release ZIP](/v/26.1.4-rc3/release-policy#using-a-release-zip). The [RC2 upgrade guide](https://github.com/Clinimatix/Caravel/blob/v26.1.3-rc2/docs/UPGRADING.md) retains instructions for that historical target.
+Use a configured feed containing `26.1.4-rc3`. Get the packages from [NuGet](https://www.nuget.org/profiles/Clinimatix) or the [GitHub release ZIP](/v/26.1.4-rc3/release-policy#using-a-release-zip). The [RC2 upgrade guide](https://github.com/Clinimatix/Caravel/blob/v26.1.3-rc2/docs/UPGRADING.md) retains instructions for that historical target.
 
 ## Update package pins and locks
 

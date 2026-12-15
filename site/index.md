@@ -9,7 +9,7 @@ Use Caravel to build ASP.NET Core apps on .NET 10 LTS. Bosun is the `caravel` co
 Explore the components and packages for [Public Preview 3](components/26.1.4-rc3.md) or [unreleased development](components/dev.md).
 
 ::: info 26.1 Public Preview 3
-**26.1.4-rc3** is available as a [release ZIP](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.4-rc3). Use Fathom to inspect a project or expose tools inside your app. Your app decides who can run each tool. [Release notes](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.4-rc3) · [Compatibility and adoption](v/26.1.4-rc3/release-policy.md).
+**26.1.4-rc3** is available on [NuGet](https://www.nuget.org/profiles/Clinimatix) and as a [release ZIP](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.4-rc3). Use Fathom to inspect a project or expose tools inside your app. Your app decides who can run each tool. [Release notes](https://github.com/Clinimatix/Caravel/releases/tag/v26.1.4-rc3) · [Compatibility and adoption](v/26.1.4-rc3/release-policy.md).
 :::
 
 ## Start building
@@ -22,7 +22,7 @@ Explore the components and packages for [Public Preview 3](components/26.1.4-rc3
 
 ## Install the public preview
 
-With the .NET 10 SDK installed, open a terminal in the folder where you want to create `MyApp`. [Configure a local feed from the release ZIP](v/26.1.4-rc3/release-policy.md#using-a-release-zip) and install Bosun, then create and run an application:
+With the .NET 10 SDK installed, open a terminal in the folder where you want to create `MyApp`. Install [Bosun from NuGet](https://www.nuget.org/packages/Clinimatix.Caravel.Bosun/26.1.4-rc3), then create and run an application:
 
 ```powershell
 dotnet tool install --global Clinimatix.Caravel.Bosun --version 26.1.4-rc3
