@@ -22,6 +22,8 @@ Caravel release candidates are **public previews**. The package version and Git 
 
 <a href="/releases/">Browse releases and preview notes</a>
 
+[RC2 security maintenance 26.1.4-rc2](v/26.1.4-rc2/dependency-maintenance.md) covers the Identity starter and Azure storage dependencies. [Install from the release ZIP](v/26.1.4-rc2/release-policy.md#using-a-release-zip).
+
 ## Release families
 
 Caravel uses `YY.Release.Patch` versions, such as `26.1.0`, with milestone (`-m1`) and release candidate (`-rc1`) stages. Stable compatibility applies within a release family. See [versions and releases](v/26.1.3-rc3/release-policy.md) for the complete policy.
