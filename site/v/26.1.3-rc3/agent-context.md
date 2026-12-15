@@ -1,5 +1,6 @@
 ---
 title: "Fathom development context"
+statusCorrection: b9457513b01eac9091d5c1058231a22468159028
 sourcePath: docs/AGENT-CONTEXT.md
 ---
 
@@ -55,7 +56,9 @@ host. Review and authorize the project before using it. The manifest does not as
 an exporter is configured, expose routes or claim startup code is free of side effects.
 No database schema inspection, arbitrary execution tool or database-write tool is added.
 
-This foundation supplies development context, not an MCP server, model workflow, semantic
-search stack or complete AI integration. Application tools/MCP and model workflows are
-separate opt-in stages of Caravel Fathom in the [release plan](/v/26.1.3-rc3/next-release). The suite
-name does not change `agent:manifest`, its version 1 schema identifiers or package names.
+Use Bosun's manifest for project inspection. To expose an operation from a running app,
+[register an in-process application tool in Core](/v/26.1.3-rc3/fathom-tools).
+The app checks permission on every invocation, including reads. Network MCP and hosted
+model workflows are future work in the [release plan](/v/26.1.3-rc3/next-release).
+The Fathom name preserves the `agent:manifest` command, its version 1 schema identifiers
+and the package names.

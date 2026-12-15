@@ -1,5 +1,6 @@
 ---
 title: "Models and queries"
+statusCorrection: b9457513b01eac9091d5c1058231a22468159028
 sourcePath: docs/CLARION.md
 ---
 
@@ -38,7 +39,9 @@ Each DI scope (for a web app, each request) gets its own `IClarion` session, whi
 - If you need other services while configuring the context, use the overload `AddClarion<TContext>((services, options) => ...)`.
 - Sessions aren't thread-safe. Give each concurrent job its own scope.
 
-## Read a count-free slice (unreleased)
+<span id="read-a-count-free-slice-unreleased"></span>
+
+## Read a count-free slice
 
 The development branch adds `ToSliceAsync` for lists that need a next page without a total
 count. This API is not included in the published `26.1.1-rc2` package.
@@ -158,7 +161,9 @@ The details:
 
 `ExecuteDelete`, `ExecuteUpdate`, raw SQL, and database triggers skip all of this and behave exactly as they do in plain EF Core, including permanently deleting rows. Use them deliberately.
 
-## Ordered query slices (unreleased)
+<span id="ordered-query-slices-unreleased"></span>
+
+## Ordered query slices
 
 Use `ToSliceAsync` when a list needs continuation without a total-count query:
 
