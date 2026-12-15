@@ -12,7 +12,7 @@ Clinimatix Caravel is an open-source application framework that brings expressiv
 
 Use the whole framework, or pick just the packages you need.
 
-Caravel **26.1 is a release candidate**. [Features](#what-you-can-build) Â· [Quick start](#quick-start) Â· [Documentation](/v/26.1.3-rc3/index) Â· [Status](#project-status)
+Caravel **26.1 is a release candidate**. [Features](#what-you-can-build) | [Quick start](#quick-start) | [Documentation](/v/26.1.3-rc3/index) | [Status](#project-status)
 
 ```csharp
 using Caravel.AspNetCore;
@@ -35,11 +35,11 @@ await app.RunAsync();
 
 - **Expressive routing.** Typed handlers, named routes, and route groups, with ASP.NET Core authorization and metadata at hand.
 - **Clarion data access.** Query plain C# models with LINQ, and add timestamps, soft deletes, factories, and seeders. EF Core's relationships, transactions, and concurrency controls are still there when you need them. [Meet Clarion](/v/26.1.3-rc3/clarion).
-- **Bosun tooling.** The `caravel` command creates Razor or API apps, runs development sessions, lists routes, generates models, jobs and listeners, and manages migrations. [Data commands](/v/26.1.3-rc3/bosun-data) Â· [Development sessions](/v/26.1.3-rc3/development).
+- **Bosun tooling.** The `caravel` command creates Razor or API apps, runs development sessions, lists routes, generates models, jobs and listeners, and manages migrations. [Data commands](/v/26.1.3-rc3/bosun-data) | [Development sessions](/v/26.1.3-rc3/development).
 - **Authentication that fits .NET.** Local Identity accounts with opt-in registration, email confirmation, password recovery and authenticator-app MFA, Windows authentication for intranets, and recipes for OpenID Connect sign-in and bearer-token APIs. [Set up authentication](/v/26.1.3-rc3/authentication).
 - **Simple events.** Dispatch events to ordered, scoped listeners and test them with a recording fake. [Use events](/v/26.1.3-rc3/events).
-- **Durable background work.** Save typed jobs in your database, renew leases for longer work, retry failures, replay dead letters, and enqueue recurring work on fixed intervals. An application outbox commits dispatch intent alongside business data. [Queues](/v/26.1.3-rc3/queues) Â· [Scheduling](/v/26.1.3-rc3/scheduling).
-- **Mail and notifications.** Compose transactional email with templates and attachments, queue delivery, and choose replaceable mail or SMS channels. Development captures make messages easy to test. [Mail](/v/26.1.3-rc3/mail) Â· [Notifications](/v/26.1.3-rc3/notifications).
+- **Durable background work.** Save typed jobs in your database, renew leases for longer work, retry failures, replay dead letters, and enqueue recurring work on fixed intervals. An application outbox commits dispatch intent alongside business data. [Queues](/v/26.1.3-rc3/queues) | [Scheduling](/v/26.1.3-rc3/scheduling).
+- **Mail and notifications.** Compose transactional email with templates and attachments, queue delivery, and choose replaceable mail or SMS channels. Development captures make messages easy to test. [Mail](/v/26.1.3-rc3/mail) | [Notifications](/v/26.1.3-rc3/notifications).
 - **Storage disks.** Stream files into named, application-owned directories with safe, create-only writes, or opt into [Azure Blob storage](/v/26.1.3-rc3/azure-storage) with native conditional transfers. [Use storage](/v/26.1.3-rc3/storage).
 - **A cohesive foundation.** Service providers, async startup, `.env` configuration, built-in validation, consistent HTTP errors, and queue metrics through standard .NET diagnostics.
 - **Practical starting points.** Razor and API starters, an optional Identity starter with a browser command flow, data and worker samples, and an [authenticated backend sample](/v/26.1.3-rc3/backend-sample) that takes you from sign-in to durable processing to reporting.
@@ -111,7 +111,7 @@ RC3 includes model-free Fathom project inspection and application-authorized in-
 
 The **`26.1.3-rc2`** maintenance release fixes account-recovery recipient handling and services .NET/ASP.NET Core dependencies to 10.0.15, preserving SqlClient 6.1.8, RC2 APIs and the .NET 10 baseline. Published RC2 packages remain unchanged. Its scope includes the application foundation, Clarion data layer, authentication, durable background work, mail and notifications, and Bosun tooling. Work toward stable focuses on fixes, upgrade validation and real-application feedback. See the [changelog](/v/26.1.3-rc3/changelog).
 
-- **Databases:** SQL Server, PostgreSQL, and SQLite are supported and tested. MariaDB is planned once an EF Core 10â€“compatible provider is available. See [database providers](/v/26.1.3-rc3/database-providers).
+- **Databases:** SQL Server, PostgreSQL, and SQLite are supported and tested. MariaDB is planned once a provider compatible with EF Core 10 is available. See [database providers](/v/26.1.3-rc3/database-providers).
 - **Integration limits:** the Identity starter provides password sign-in/sign-out and work-item forms; complete account/MFA screens and external identity need application integration. Azure credentials, provisioning, scanning and cloud retention require separate setup and qualification.
 - **Coming next:** passkeys, calendar scheduling, additional cloud storage, more notification channels and starter kits, and AI tooling. See the [roadmap](/v/26.1.3-rc3/roadmap).
 - **Adoption:** ready for deliberate prerelease evaluation and integration, with exact version pins and a rollback plan. This is not yet a stable release or compatibility commitment; see [versions and releases](/v/26.1.3-rc3/release-policy).
