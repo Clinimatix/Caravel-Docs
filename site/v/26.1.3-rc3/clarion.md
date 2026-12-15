@@ -43,8 +43,7 @@ Each DI scope (for a web app, each request) gets its own `IClarion` session, whi
 
 ## Read a count-free slice
 
-The development branch adds `ToSliceAsync` for lists that need a next page without a total
-count. This API is not included in the published `26.1.1-rc2` package.
+In `26.1.3-rc3`, use `ToSliceAsync` on an ordered query to check for a next page without computing a total count.
 
 ```csharp
 var slice = await db.Models<User>()
