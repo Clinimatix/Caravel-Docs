@@ -8,7 +8,7 @@ Clarion is the optional EF Core data layer. Use it in an existing .NET app to [q
 
 ## Bosun
 
-The Bosun CLI is the tool you run as `caravel`. [Install Bosun and create an app with caravel new][overview-quick-start]. The [PowerShell installer guide][installer] describes the 26.1.3-rc3 catalog.
+The Bosun CLI is the tool you run as `caravel`. [Install Bosun and create an app with caravel new][overview-quick-start]. The [PowerShell installer guide][installer] lists the versions supported by that catalog.
 
 ## Fathom
 
