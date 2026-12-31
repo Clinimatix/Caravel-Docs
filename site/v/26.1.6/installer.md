@@ -1,0 +1,89 @@
+---
+title: "Bosun installer"
+sourcePath: docs/INSTALLER.md
+---
+
+# Install Bosun
+
+> Reviewed documentation correction for the 26.1.6 release.
+
+For stable, [install 26.1.6 directly from NuGet](/v/26.1.6/release-policy#install-26-1-6). The website script uses a separate catalog. Check the served catalog before selecting any version.
+
+## PowerShell preview examples
+
+The following examples describe the tagged preview catalog. They do not verify the current website script.
+
+## Choose and inspect
+
+Use PowerShell 7 and a patched .NET 10 SDK. Run `dotnet --version` in the installer directory to check the selected SDK. For the 10.0.4xx band, use 10.0.405 or a later servicing patch.
+Follow the [serviced runtime policy](/v/26.1.6/dependency-maintenance) for security updates. Run as
+your ordinary user. The installer never elevates, changes execution policy, installs an SDK,
+changes PATH or changes persistent NuGet configuration. If your policy blocks scripts,
+follow your organization's approved signing/execution process; do not bypass it.
+
+Download the script and compare its SHA-256 to the digest in the
+reviewed website source/release record **before executing it**. A checksum downloaded from
+the same endpoint alone provides no independent authenticity assurance.
+
+```powershell
+Invoke-WebRequest https://caravel.clinimatix.com/install.ps1 -OutFile ./caravel-install.ps1
+Get-FileHash ./caravel-install.ps1 -Algorithm SHA256
+Get-Content ./caravel-install.ps1
+# After verifying the digest and inspecting the script:
+./caravel-install.ps1 -Channel prerelease
+```
+
+To select a specific version, run the verified script with `-Version`:
+
+```powershell
+./caravel-install.ps1 -Version 26.1.5-rc3
+```
+
+Avoid piping an unverified download into `Invoke-Expression`. The script's embedded catalog
+pins immutable release ZIP SHA-256 values and source commits. It downloads only from the
+Caravel GitHub releases path, checks the archive checksum, then validates Bosun's package
+ID, exact version, repository URL and source commit. It never downloads another script.
+NuGet resolves third-party dependencies from nuget.org using normal NuGet validation;
+Caravel packages are mapped exclusively to the verified local feed with an isolated cache.
+
+The archive must contain exactly one Bosun package at its expected top-level path. Nested,
+duplicate or differently cased package entries are rejected. Only that entry is copied;
+other archive paths are never extracted. Its single package manifest must parse without
+DTDs and match the pinned identity and source. Offline fixtures cover these rejection
+boundaries and transport retry orchestration with a fake HTTP boundary, without executing
+package payloads.
+
+Once this exact script is published and its digest confirmed against reviewed source, the
+download, verification and invocation can also be written as one line:
+
+```powershell
+$p = Join-Path ([IO.Path]::GetTempPath()) (([guid]::NewGuid().ToString('N')) + '.ps1'); Invoke-WebRequest https://caravel.clinimatix.com/install.ps1 -OutFile $p; if ((Get-FileHash $p -Algorithm SHA256).Hash -ne '9b1b1d561181888435f1064c59b9264437d325f6001c1597575ff36726e88647') { throw 'Installer checksum mismatch' }; & $p -Channel prerelease
+```
+
+An endpoint update deliberately causes an older digest-pinned command to fail. Review the
+new script/digest rather than removing the verification. Keep or remove the downloaded
+file according to your normal review workflow.
+
+## Channels and repeated calls
+
+In the tagged catalog, `-Channel prerelease` selects `26.1.5-rc3`. The version must match an exact catalog entry. Use `-Version 26.1.5-rc2` for the serviced RC2 line. Earlier catalog entries remain available for rollback. Unsupported versions fail before download.
+
+The default destination is `$HOME/.caravel/tools/<version>`; `-InstallRoot <directory>`
+selects another writable root. Invoke the printed full path, for example:
+
+```powershell
+& "$HOME/.caravel/tools/26.1.5-rc3/caravel" version
+& "$HOME/.caravel/tools/26.1.5-rc3/caravel" new MyApp
+```
+
+Earlier version directories remain available for rollback. Repeating the same version
+checks its receipt, command file and `dotnet tool list`, then returns without download or reinstall.
+Unknown or inconsistent existing directories are preserved and rejected; inspect them or
+choose a different root. A receipt is local state, not a tamper-proof attestation.
+
+Downloads receive at most three attempts. Integrity and provenance failures stop before
+installation. Tool installation runs once; failure removes only the newly created version
+directory and temporary files, restores the process cache setting and propagates the error.
+Retry deliberately after fixing the reported problem. An abrupt process termination may
+leave an incomplete directory; inspect it and choose a fresh root rather than overwriting
+unknown contents. User/project feeds, dependency locks and earlier installations are untouched.

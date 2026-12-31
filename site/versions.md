@@ -7,6 +7,10 @@ sidebar: false
 
 Choose documentation that matches the version you use. Each snapshot links to its original framework source, and navigation stays within that snapshot. Reviewed installation corrections are labeled separately and do not change the documented release APIs.
 
+Caravel supports three lines on .NET 10: 26.1 stable, 26.1 RC2 and 26.1 RC3. Both preview lines continue to receive compatible maintenance and security fixes. We will announce any retirement separately.
+
+[Install 26.1.6](v/26.1.6/release-policy.md) or [upgrade from a preview](v/26.1.6/upgrading.md).
+
 <script setup>
 import versions from './versions.json'
 import { withBase } from 'vitepress'
@@ -18,7 +22,7 @@ import { withBase } from 'vitepress'
 
 ## Public previews
 
-Caravel release candidates are **public previews**. The package version and Git tag retain the `-rcN` suffix; for example, Public Preview 1 is `26.1.0-rc1`. Each preview has its own source and documentation snapshot. Use previews to evaluate the framework and test integrations ahead of stable release, with a rollback plan.
+Caravel release candidates are **public previews**. The package version and Git tag retain the `-rcN` suffix; for example, Public Preview 1 is `26.1.0-rc1`. Each preview has its own source and documentation snapshot. Use previews to evaluate the framework and test integrations with a rollback plan.
 
 <a href="/releases/">Browse releases and preview notes</a>
 
@@ -28,4 +32,4 @@ Caravel release candidates are **public previews**. The package version and Git 
 
 ## Release families
 
-Caravel uses `YY.Release.Patch` versions, such as `26.1.0`, with milestone (`-m1`) and release candidate (`-rc1`) stages. Stable compatibility applies within a release family. See [versions and releases](v/26.1.5-rc3/release-policy.md) for the complete policy.
+Caravel uses `YY.Release.Patch` versions, such as `26.1.0`, with milestone (`-m1`) and release candidate (`-rc1`) stages. Stable compatibility applies within a release family. See [versions and releases](v/26.1.6/release-policy.md) for the complete policy.
